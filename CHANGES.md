@@ -49,7 +49,7 @@ The example already matches the remaining handoff values: max acceleration `{500
 - **`SMOOTH_LIN_ADVANCE`.** It needs a 32-bit CPU (`SanityCheck.h`).
 - **`CLASSIC_JERK`.** Junction deviation is the 2.1 default and works correctly with LA. Your old `M205 X10 Y10` jerk doesn't apply any more.
 
-## Build results (`melzi_optimized`, upload at 57600 baud, size limit 126,976 bytes)
+## Build results (`melzi_optimized`, size limit 126,976 bytes; the board actually allows 130,048)
 
 | Build | Flash | RAM |
 |---|---|---|
@@ -59,10 +59,10 @@ The example already matches the remaining handoff values: max acceleration `{500
 
 The only build warning is `REINIT_NOISY_LCD is probably not required`. It comes from the stock example and is harmless.
 
-If the board turns out to have Optiboot (it syncs at 115200, see `FLASHING.md`), the same `.hex` files still work. Only the upload baud rate changes.
+**Bootloader confirmed on 2026-12-04: Optiboot at 115200** (FW 4.5, signature 1E 97 05). The matching environment is `melzi_optiboot_optimized`. It uses the same compiler flags as `melzi_optimized`, but allows up to 130,048 bytes and uploads at 115200. The `.hex` files built with `melzi_optimized` contain the same code and are flashed at 115200. Future rebuilds should use `melzi_optiboot_optimized`.
 
 ## Rebuilding
 ```bash
-cd Marlin && pio run -e melzi_optimized
+cd Marlin && pio run -e melzi_optiboot_optimized
 ```
-The output goes to `Marlin/.pio/build/melzi_optimized/firmware.hex`. To build the no-LA variant, comment out `#define LIN_ADVANCE` in `Configuration_adv.h`.
+The output goes to `Marlin/.pio/build/melzi_optiboot_optimized/firmware.hex`. To build the no-LA variant, comment out `#define LIN_ADVANCE` in `Configuration_adv.h`.

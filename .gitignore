@@ -1,0 +1,9 @@
+# PlatformIO build output
+.pio/
+Marlin/.pio/
+.pio-core/
+
+# Personal Claude settings
+.claude/settings.local.json
+
+.DS_Store
