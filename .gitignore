@@ -7,3 +7,6 @@ Marlin/.pio/
 .claude/settings.local.json
 
 .DS_Store
+
+# Python
+__pycache__/
